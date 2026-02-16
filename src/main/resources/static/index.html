@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPAM — IP Address Management System</title>
+    <meta name="description" content="Modern IP Address Management System Dashboard">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+                </svg>
+            </div>
+            <span class="brand-text">IPAM</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-link active" data-section="dashboard" onclick="showSection('dashboard')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a></li>
+            <li><a href="#" class="nav-link" data-section="subnets" onclick="showSection('subnets')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <span>Subnets</span>
+                </a></li>
+            <li><a href="#" class="nav-link" data-section="ips" onclick="showSection('ips')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                    </svg>
+                    <span>IP Addresses</span>
+                </a></li>
+            <li><a href="#" class="nav-link" data-section="search" onclick="showSection('search')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                    <span>Search</span>
+                </a></li>
+            <li><a href="#" class="nav-link" data-section="audit" onclick="showSection('audit')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                        <polyline points="14,2 14,8 20,8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                    </svg>
+                    <span>Audit Trail</span>
+                </a></li>
+            <li><a href="#" class="nav-link" data-section="ai" onclick="showSection('ai')" id="ai-nav-link"
+                    style="display:none">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M12 2a4 4 0 014 4v1h1a3 3 0 013 3v1a3 3 0 01-3 3h-1v1a4 4 0 01-8 0v-1H7a3 3 0 01-3-3v-1a3 3 0 013-3h1V6a4 4 0 014-4z" />
+                        <circle cx="9" cy="10" r="1" />
+                        <circle cx="15" cy="10" r="1" />
+                        <path d="M9.5 14a3.5 3.5 0 005 0" />
+                    </svg>
+                    <span>AI Assistant</span>
+                    <span class="ai-badge">✨</span>
+                </a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="/swagger-ui.html" target="_blank" class="nav-link swagger-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                    <polyline points="15,3 21,3 21,9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+                <span>Swagger API</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ===== DASHBOARD SECTION ===== -->
+        <section id="section-dashboard" class="section active">
+            <div class="section-header">
+                <h1>Dashboard</h1>
+                <p class="section-subtitle">Overview of your IP address management</p>
+            </div>
+            <div class="stats-grid" id="dashboard-stats">
+                <!-- Filled by JS -->
+            </div>
+            <div class="card mt-24">
+                <div class="card-header">
+                    <h2>Subnet Utilization</h2>
+                </div>
+                <div class="card-body" id="utilization-bars">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+            <div class="card mt-24">
+                <div class="card-header">
+                    <h2>Recent Activity</h2>
+                </div>
+                <div class="card-body" id="recent-activity">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SUBNETS SECTION ===== -->
+        <section id="section-subnets" class="section">
+            <div class="section-header">
+                <h1>Subnet Management</h1>
+                <div class="filter-toolbar mb-16" style="display:flex;gap:10px;margin-bottom:16px">
+                    <input type="text" id="subnet-filter-tag" class="input" placeholder="Filter by Tag"
+                        style="max-width:140px" onkeyup="if(event.key==='Enter')loadSubnets()">
+                    <input type="text" id="subnet-filter-desc" class="input" placeholder="Description"
+                        style="max-width:140px" onkeyup="if(event.key==='Enter')loadSubnets()">
+                    <input type="number" id="subnet-filter-min" class="input" placeholder="Min %" style="max-width:80px"
+                        min="0" max="100" onkeyup="if(event.key==='Enter')loadSubnets()">
+                    <input type="number" id="subnet-filter-max" class="input" placeholder="Max %" style="max-width:80px"
+                        min="0" max="100" onkeyup="if(event.key==='Enter')loadSubnets()">
+                    <button class="btn btn-secondary" onclick="loadSubnets()">Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSubnetFilters()">Clear</button>
+                    <div style="flex:1"></div>
+                    <button class="btn btn-primary" onclick="openModal('create-subnet-modal')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Create Subnet
+                    </button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <table class="table" id="subnets-table">
+                        <thead>
+                            <tr>
+                                <th>CIDR</th>
+                                <th>Network</th>
+                                <th>Usable Range</th>
+                                <th>Utilization</th>
+                                <th>Description</th>
+                                <th>Tags</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subnets-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== IP ADDRESSES SECTION ===== -->
+        <section id="section-ips" class="section">
+            <div class="section-header">
+                <h1>IP Addresses</h1>
+                <div class="header-actions">
+                    <select id="ip-subnet-select" class="select" onchange="loadIps()">
+                        <option value="">Select a subnet...</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="openModal('allocate-ip-modal')" id="btn-allocate" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Allocate IP
+                    </button>
+                </div>
+            </div>
+            <div class="card" id="ip-list-card" style="display:none">
+                <div class="card-header">
+                    <h2 id="ip-subnet-title">IPs</h2>
+                    <div class="subnet-info" id="ip-subnet-info"></div>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>IP Address</th>
+                                <th>Status</th>
+                                <th>Hostname</th>
+                                <th>MAC Address</th>
+                                <th>Device Type</th>
+                                <th>Owner</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ips-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="empty-state" id="ip-empty">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    opacity="0.3">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                </svg>
+                <p>Select a subnet to view IP addresses</p>
+            </div>
+        </section>
+
+        <!-- ===== SEARCH SECTION ===== -->
+        <section id="section-search" class="section">
+            <div class="section-header">
+                <h1>Search & Lookup</h1>
+            </div>
+            <div class="search-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Search IPs</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Hostname</label>
+                                <input type="text" id="search-hostname" class="input" placeholder="e.g. web-server">
+                            </div>
+                            <div class="form-group">
+                                <label>MAC Address</label>
+                                <input type="text" id="search-mac" class="input" placeholder="e.g. AA:BB:CC">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Device Type</label>
+                                <input type="text" id="search-device" class="input" placeholder="e.g. server">
+                            </div>
+                            <div class="form-group">
+                                <label>Owner</label>
+                                <input type="text" id="search-owner" class="input" placeholder="e.g. devops">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="searchIps()">Search</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>IP Lookup</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>IP Address</label>
+                            <input type="text" id="lookup-ip" class="input" placeholder="e.g. 192.168.1.50">
+                        </div>
+                        <button class="btn btn-secondary" onclick="lookupIp()">Find Subnet</button>
+                        <div id="lookup-result" class="mt-16"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mt-24" id="search-results-card" style="display:none">
+                <div class="card-header">
+                    <h2>Search Results</h2><span id="search-count" class="badge"></span>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>IP</th>
+                                <th>Subnet</th>
+                                <th>Status</th>
+                                <th>Hostname</th>
+                                <th>MAC</th>
+                                <th>Device</th>
+                                <th>Owner</th>
+                            </tr>
+                        </thead>
+                        <tbody id="search-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== AUDIT SECTION ===== -->
+        <section id="section-audit" class="section">
+            <div class="section-header">
+                <h1>Audit Trail</h1>
+                <div class="header-actions">
+                    <select id="audit-action-filter" class="select" onchange="loadAudit()">
+                        <option value="">All Actions</option>
+                        <option value="ALLOCATE">Allocate</option>
+                        <option value="DEALLOCATE">Deallocate</option>
+                        <option value="CREATE_SUBNET">Create Subnet</option>
+                        <option value="UPDATE_SUBNET">Update Subnet</option>
+                        <option value="DELETE_SUBNET">Delete Subnet</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportAudit()">
+                        JSON
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportAuditCsv()">
+                        CSV
+                    </button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Action</th>
+                                <th>IP Address</th>
+                                <th>Subnet</th>
+                                <th>Hostname</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== AI ASSISTANT SECTION ===== -->
+        <section id="section-ai" class="section">
+            <div class="section-header">
+                <h1>AI Assistant <span class="ai-badge-title">✨ Local LLM</span></h1>
+                <div class="ai-status" id="ai-status-indicator"></div>
+            </div>
+            <div class="ai-container">
+                <div class="ai-chat-panel">
+                    <div class="ai-messages" id="ai-messages">
+                        <div class="ai-msg ai-bot">
+                            <div class="ai-avatar">🤖</div>
+                            <div class="ai-bubble">
+                                <strong>Hi! I'm your IPAM AI assistant.</strong><br>
+                                I can help you manage subnets and IPs using natural language. Try:
+                                <ul style="margin:8px 0 0 16px;color:var(--text-muted);font-size:0.85rem">
+                                    <li>"Show me all subnets"</li>
+                                    <li>"Create a /24 subnet for development"</li>
+                                    <li>"Allocate 5 IPs in subnet 1 for k8s nodes"</li>
+                                    <li>"Search for IPs owned by devops"</li>
+                                    <li>"Check audit trail for allocations"</li>
+                                </ul>
+                                <small style="color:var(--text-muted);display:block;margin-top:8px">⚡ Powered by local
+                                    Ollama — your data stays private</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ai-input-area">
+                        <input type="text" id="ai-input" class="input"
+                            placeholder="Ask me anything about your IP addresses..."
+                            onkeydown="if(event.key==='Enter')sendAiMessage()">
+                        <button class="btn btn-primary" onclick="sendAiMessage()" id="ai-send-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <line x1="22" y1="2" x2="11" y2="13" />
+                                <polygon points="22,2 15,22 11,13 2,9" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="ai-actions-panel" id="ai-actions-panel" style="display:none">
+                    <div class="card-header">
+                        <h2>Pending Action</h2>
+                    </div>
+                    <div class="card-body" id="ai-action-detail"></div>
+                    <div class="ai-action-buttons" id="ai-action-buttons"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== CREATE SUBNET MODAL ===== -->
+    <div class="modal-overlay" id="create-subnet-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Create New Subnet</h2>
+                <button class="modal-close" onclick="closeModal('create-subnet-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>CIDR Notation <span class="required">*</span></label>
+                    <input type="text" id="new-cidr" class="input" placeholder="e.g. 192.168.1.0/24">
+                    <small class="form-hint">IPv4 network in CIDR format (e.g. 10.0.0.0/8, 172.16.0.0/16)</small>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="new-desc" class="input" placeholder="e.g. Production Network">
+                </div>
+                <div class="form-group">
+                    <label>Tags</label>
+                    <input type="text" id="new-tags" class="input" placeholder="e.g. prod,dc1,critical">
+                    <small class="form-hint">Comma-separated tags for filtering</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('create-subnet-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createSubnet()">Create Subnet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ALLOCATE IP MODAL ===== -->
+    <div class="modal-overlay" id="allocate-ip-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Allocate IP Address</h2>
+                <button class="modal-close" onclick="closeModal('allocate-ip-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Allocation Mode</label>
+                    <div class="toggle-group">
+                        <button class="toggle active" id="toggle-auto" onclick="setAllocMode('auto')">Next
+                            Available</button>
+                        <button class="toggle" id="toggle-specific" onclick="setAllocMode('specific')">Specific
+                            IP</button>
+                        <button class="toggle" id="toggle-bulk" onclick="setAllocMode('bulk')">Bulk</button>
+                    </div>
+                </div>
+                <div class="form-group" id="specific-ip-group" style="display:none">
+                    <label>IP Address <span class="required">*</span></label>
+                    <input type="text" id="alloc-ip" class="input" placeholder="e.g. 192.168.1.50">
+                </div>
+                <div class="form-group" id="bulk-count-group" style="display:none">
+                    <label>Count (1-256)</label>
+                    <input type="number" id="alloc-count" class="input" value="5" min="1" max="256">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Hostname</label>
+                        <input type="text" id="alloc-hostname" class="input" placeholder="e.g. web-server-1">
+                    </div>
+                    <div class="form-group">
+                        <label>MAC Address</label>
+                        <input type="text" id="alloc-mac" class="input" placeholder="e.g. AA:BB:CC:DD:EE:FF">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Device Type</label>
+                        <input type="text" id="alloc-device" class="input" placeholder="e.g. server, vm, switch">
+                    </div>
+                    <div class="form-group">
+                        <label>Owner</label>
+                        <input type="text" id="alloc-owner" class="input" placeholder="e.g. devops-team">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('allocate-ip-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="allocateIp()">Allocate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

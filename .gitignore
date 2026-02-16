@@ -1,0 +1,28 @@
+# Build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Runtime logs
+*.log
+
+# Exported data
+*.csv
+
+# Maven wrapper (optional — keep if using ./mvnw)
+!.mvn/wrapper/maven-wrapper.jar
+
+# Env files
+.env
